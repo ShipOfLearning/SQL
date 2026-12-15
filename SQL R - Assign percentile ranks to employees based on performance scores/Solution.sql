@@ -8,9 +8,7 @@ SELECT * FROM Employees
 SELECT
 	EmployeeName,Department,PerformanceScore,
 	PERCENT_RANK() OVER
-	(	
-		PARTITION BY Department
-		ORDER BY PerformanceScore
+	(
+		ORDER BY PerformanceScore DESC
 	) RN
 FROM Employees
-ORDER BY PerformanceScore
